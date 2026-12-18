@@ -1,0 +1,652 @@
+/* === Reset & Base === */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    /* NZ Bridge Brand Colors */
+    --nzb-navy: #005895;
+    --nzb-navy-hover: #00447A; /* Slightly darker for button hover */
+    --nzb-light-blue: #00A3E0;
+    --nzb-light-blue-bg: #E6F6FC;
+    --nzb-green: #72B84B;
+    /* Card Suits */
+    --suit-red: #E31837;
+    /* Semantic Colors for Feedback */
+    --success-bg: #E8F5E9;
+    --success-border: #4CAF50;
+    --success-text: #1B5E20;
+    --error-bg: #FFEBEE;
+    --error-border: #F44336;
+    --error-text: #B71C1C;
+    /* Variables required by quiz.js for the final score circle */
+    --green-dark: var(--nzb-navy);
+    --green-light: var(--nzb-light-blue-bg);
+    --gold: #F59E0B;
+    --gold-light: #FFFBEB;
+    --red: var(--suit-red);
+    --red-light: var(--error-bg);
+    /* Neutral & Backgrounds */
+    --white: #FFFFFF;
+    --off-white: #F8FAFC;
+    --grey-light: #E2E8F0;
+    --grey-mid: #94A3B8;
+    --grey-dark: #334155;
+    /* Typography */
+    --font-heading: "Montserrat", "Helvetica Neue", Arial, sans-serif;
+    --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --shadow: 0 4px 12px rgba(0, 88, 149, 0.08);
+    --radius: 8px;
+}
+
+html {
+    font-size: 16px;
+}
+
+body {
+    font-family: var(--font-body);
+    background: var(--off-white);
+    color: var(--grey-dark);
+    min-height: 100vh;
+    line-height: 1.5;
+}
+
+/* === Screens === */
+.screen {
+    display: none;
+}
+
+    .screen.active {
+        display: block;
+        animation: fadeIn 0.3s ease-in-out;
+    }
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* === Header === */
+.app-header {
+    background: var(--nzb-navy);
+    color: var(--white);
+    text-align: center;
+    padding: 32px 16px 24px;
+    border-bottom: 5px solid var(--nzb-green);
+}
+
+    .app-header h1 {
+        font-family: var(--font-heading);
+        font-size: 2.2rem;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        margin-bottom: 6px;
+    }
+
+    .app-header .subtitle {
+        font-size: 1.1rem;
+        color: var(--nzb-light-blue);
+        font-weight: 500;
+    }
+
+    .app-header.compact {
+        padding: 16px 16px 12px;
+        position: relative;
+    }
+
+        .app-header.compact h1 {
+            font-size: 1.4rem;
+            margin-bottom: 0;
+        }
+
+.btn-back {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: 2px solid rgba(255,255,255,0.3);
+    color: var(--white);
+    font-size: 1.2rem;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    padding: 0;
+    line-height: 1;
+}
+
+    .btn-back:hover {
+        background: rgba(255,255,255,0.1);
+        border-color: var(--white);
+    }
+
+/* === Container === */
+.container {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 30px 20px 50px;
+}
+
+    .container h2 {
+        font-family: var(--font-heading);
+        color: var(--nzb-navy);
+        margin-bottom: 20px;
+        font-size: 1.5rem;
+        font-weight: 600;
+    }
+
+/* === Module Selection === */
+.module-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.module-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: var(--white);
+    border: 2px solid var(--grey-light);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+}
+
+    .module-item:hover {
+        border-color: var(--nzb-light-blue);
+        transform: translateY(-1px);
+        box-shadow: 0 4px 6px rgba(0,163,224,0.1);
+    }
+
+    .module-item.selected {
+        border-color: var(--nzb-light-blue);
+        background: var(--nzb-light-blue-bg);
+    }
+
+    .module-item input[type="checkbox"] {
+        width: 22px;
+        height: 22px;
+        accent-color: var(--nzb-navy);
+        flex-shrink: 0;
+        cursor: pointer;
+    }
+
+    .module-item .module-number {
+        font-family: var(--font-heading);
+        font-weight: 700;
+        color: var(--nzb-light-blue);
+        font-size: 1.1rem;
+        min-width: 28px;
+    }
+
+    .module-item .module-title {
+        font-size: 1.05rem;
+        font-weight: 500;
+        color: var(--nzb-navy);
+    }
+
+    .module-item .module-count {
+        margin-left: auto;
+        font-size: 0.9rem;
+        color: var(--grey-mid);
+        white-space: nowrap;
+        font-weight: 500;
+    }
+
+.quiz-options {
+    margin-bottom: 24px;
+    padding: 16px 20px;
+    background: var(--white);
+    border-radius: var(--radius);
+    border: 1px solid var(--grey-light);
+}
+
+.option-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--nzb-navy);
+    cursor: pointer;
+}
+
+    .option-label input {
+        width: 18px;
+        height: 18px;
+        accent-color: var(--nzb-navy);
+    }
+
+/* === Buttons === */
+.button-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.btn {
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 12px 28px;
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+    .btn:active {
+        transform: scale(0.98);
+    }
+
+    .btn:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+        transform: none;
+    }
+
+.btn-primary {
+    background: var(--nzb-navy);
+    color: var(--white);
+}
+
+    .btn-primary:hover:not(:disabled) {
+        background: var(--nzb-navy-hover);
+        box-shadow: 0 4px 8px rgba(0, 88, 149, 0.2);
+    }
+
+.btn-secondary {
+    background: var(--white);
+    color: var(--nzb-navy);
+    border: 2px solid var(--grey-light);
+}
+
+    .btn-secondary:hover:not(:disabled) {
+        border-color: var(--nzb-navy);
+        background: var(--off-white);
+    }
+
+.btn-hint {
+    background: var(--nzb-light-blue);
+    color: var(--white);
+}
+
+    .btn-hint:hover {
+        background: #0088BC;
+        box-shadow: 0 4px 8px rgba(0,163,224,0.2);
+    }
+
+/* === Progress === */
+.progress-bar-container {
+    height: 10px;
+    background: var(--grey-light);
+    border-radius: 5px;
+    overflow: hidden;
+    margin-bottom: 8px;
+}
+
+.progress-bar {
+    height: 100%;
+    background: var(--nzb-light-blue);
+    border-radius: 5px;
+    transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    width: 0%;
+}
+
+.progress-text {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--nzb-navy);
+    margin-bottom: 24px;
+}
+
+/* === Question Card === */
+.question-card {
+    background: var(--white);
+    border: 1px solid var(--grey-light);
+    border-radius: var(--radius);
+    padding: 32px 28px;
+    box-shadow: var(--shadow);
+}
+
+.scenario-text {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    color: var(--nzb-navy);
+    font-weight: 700;
+    margin-bottom: 24px;
+    line-height: 1.4;
+}
+
+/* === Main Layout: Bidding + Hand side by side === */
+.main-layout {
+    display: flex;
+    gap: 32px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+}
+
+.bidding-section, .hand-section {
+    flex: 1;
+    min-width: 240px;
+}
+
+    .bidding-section h3, .hand-section h3 {
+        font-family: var(--font-heading);
+        font-size: 1.1rem;
+        color: var(--nzb-navy);
+        margin-bottom: 12px;
+        border-bottom: 3px solid var(--nzb-light-blue);
+        padding-bottom: 6px;
+        display: inline-block;
+    }
+
+/* === Bidding Table === */
+.bidding-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 1.05rem;
+    text-align: center;
+    background: var(--white);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+    .bidding-table th {
+        background: var(--nzb-navy);
+        color: var(--white);
+        padding: 10px;
+        font-weight: 600;
+        width: 25%;
+    }
+
+    .bidding-table td {
+        padding: 12px 8px;
+        border: 1px solid var(--grey-light);
+        font-weight: 500;
+    }
+
+    .bidding-table .bid-question {
+        font-weight: 700;
+        color: var(--nzb-green);
+        font-size: 1.3rem;
+    }
+
+/* === Hand Display === */
+.hand-display {
+    background: #F8FAFC;
+    border: 2px solid var(--grey-light);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    color: var(--nzb-navy);
+}
+
+.suit-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 6px 0;
+    font-size: 1.3rem;
+    font-family: var(--font-body);
+    letter-spacing: 3px;
+}
+
+.suit-symbol {
+    font-size: 1.6rem;
+    width: 28px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+    .suit-symbol.spade {
+        color: #000000;
+    }
+
+    .suit-symbol.heart {
+        color: var(--suit-red);
+    }
+
+    .suit-symbol.diamond {
+        color: var(--suit-red);
+    }
+
+    .suit-symbol.club {
+        color: #000000;
+    }
+
+.suit-cards {
+    font-weight: 700;
+}
+
+/* === Bid Buttons === */
+.answer-section {
+    margin-bottom: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--grey-light);
+}
+
+.answer-label {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    color: var(--nzb-navy);
+    margin-bottom: 12px;
+    font-weight: 700;
+}
+
+.bid-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.bid-row {
+    display: flex;
+    gap: 8px;
+}
+
+.action-row-bids {
+    justify-content: center;
+    margin-top: 8px;
+}
+
+.bid-btn {
+    flex: 1;
+    font-family: var(--font-body);
+    font-size: 1.05rem;
+    font-weight: 600;
+    padding: 10px 4px;
+    border: 2px solid var(--grey-light);
+    border-radius: 6px;
+    background: var(--white);
+    color: var(--nzb-navy);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    text-align: center;
+}
+
+    .bid-btn:hover:not(:disabled) {
+        border-color: var(--nzb-light-blue);
+        background: var(--nzb-light-blue-bg);
+        color: var(--nzb-navy);
+    }
+
+    .bid-btn:active:not(:disabled) {
+        transform: scale(0.95);
+    }
+
+    .bid-btn:disabled {
+        opacity: 0.35;
+        cursor: not-allowed;
+        background: #F1F5F9;
+        border-color: #E2E8F0;
+    }
+
+/* === Feedback === */
+.feedback-area {
+    padding: 16px 20px;
+    border-radius: var(--radius);
+    margin-bottom: 20px;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+}
+
+    .feedback-area.correct {
+        background: var(--success-bg);
+        border: 2px solid var(--success-border);
+        color: var(--success-text);
+    }
+
+    .feedback-area.incorrect {
+        background: var(--error-bg);
+        border: 2px solid var(--error-border);
+        color: var(--error-text);
+    }
+
+.feedback-icon {
+    font-size: 1.8rem;
+    flex-shrink: 0;
+    line-height: 1;
+}
+
+.feedback-text {
+    font-size: 1.05rem;
+    line-height: 1.5;
+    font-weight: 500;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* === Hint === */
+.hint-area {
+    background: #FFFBEB;
+    border: 2px solid var(--gold);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    margin-bottom: 20px;
+}
+
+    .hint-area p {
+        font-size: 1rem;
+        line-height: 1.5;
+        color: #92400E;
+        font-weight: 500;
+    }
+
+    .hint-area .hint-continue {
+        margin-top: 10px;
+        font-size: 0.95rem;
+        font-weight: 700;
+    }
+
+/* === Action Row === */
+.action-row {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    margin-top: 16px;
+}
+
+/* === Results === */
+.results-card {
+    background: var(--white);
+    border: 1px solid var(--grey-light);
+    border-radius: var(--radius);
+    padding: 40px 30px;
+    text-align: center;
+    box-shadow: var(--shadow);
+}
+
+    .results-card h2 {
+        font-size: 2rem;
+        margin-bottom: 32px;
+        color: var(--nzb-navy);
+    }
+
+.results-score {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 32px;
+}
+
+.score-circle {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    border: 8px solid var(--nzb-light-blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--nzb-light-blue-bg);
+    box-shadow: inset 0 4px 6px rgba(0,0,0,0.05);
+}
+
+    .score-circle span {
+        font-family: var(--font-heading);
+        font-size: 3rem;
+        font-weight: 700;
+        color: var(--nzb-navy);
+    }
+
+.results-summary {
+    font-size: 1.2rem;
+    line-height: 1.6;
+    margin-bottom: 32px;
+    color: var(--grey-dark);
+}
+
+/* === Responsive === */
+@media (max-width: 600px) {
+    .main-layout {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .app-header h1 {
+        font-size: 1.8rem;
+    }
+
+    .bid-btn {
+        padding: 10px 2px;
+        font-size: 0.95rem;
+    }
+
+    .question-card {
+        padding: 24px 16px;
+    }
+
+    .action-row {
+        justify-content: stretch;
+    }
+
+        .action-row .btn {
+            flex: 1;
+        }
+}

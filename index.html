@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-id="th-modified">Bridge Beginners Quiz</title>
+    <link rel="stylesheet" href="style.css">
+<meta property="og:title" content="Bridge Beginners Quiz" data-id="th-modified" ><meta property="og:image" content="https://tiiny.host/assets/logo-purple-bg.png" data-id="th-modified" ><meta property="og:image:width" content="1501" data-id="th-modified" ><meta property="og:image:height" content="1501" data-id="th-modified" ><meta property="og:image:type" content="image/png" data-id="th-modified" ><meta property="og:url" content="https://bridgebidder.tiiny.site/" data-id="th-modified" ><meta property="og:type" content="website" data-id="th-modified" ><script defer data-domain="bridgebidder.tiiny.site" src="https://analytics.tiiny.net/js/plausible.js"></script></head>
+<body>
+    <div id="screen-select" class="screen active">
+        <header class="app-header">
+            <h1>Bridge Beginners Quiz</h1>
+            <p class="subtitle">Practice your bidding skills</p>
+        </header>
+        <div class="container">
+            <h2>Select Modules to Practice</h2>
+            <div id="module-list" class="module-list"></div>
+            <div class="quiz-options">
+                <label class="option-label">
+                    <input type="checkbox" id="shuffle-option" checked>
+                    Shuffle questions
+                </label>
+            </div>
+            <div class="button-row">
+                <button id="btn-select-all" class="btn btn-secondary">Select All</button>
+                <button id="btn-deselect-all" class="btn btn-secondary">Deselect All</button>
+                <button id="btn-start" class="btn btn-primary" disabled>Start Quiz</button>
+            </div>
+        </div>
+    </div>
+    <div id="screen-quiz" class="screen">
+        <header class="app-header compact">
+            <button id="btn-back" class="btn-back" title="Back to Menu">&larr;</button>
+            <h1>Bridge Beginners Quiz</h1>
+        </header>
+        <div class="container">
+            <div class="progress-bar-container">
+                <div id="progress-bar" class="progress-bar"></div>
+            </div>
+            <div class="progress-text">
+                <span id="progress-label">Question 1 of 10</span>
+                <span id="score-label">Score: 0/0</span>
+            </div>
+            <div class="question-card">
+                <div class="scenario-row">
+                    <p id="scenario-text" class="scenario-text"></p>
+                </div>
+                <div class="main-layout">
+                    <div class="bidding-section">
+                        <h3>Bidding</h3>
+                        <table id="bidding-table" class="bidding-table">
+                            <thead><tr><th>N</th><th>E</th><th>S</th><th>W</th></tr></thead>
+                            <tbody id="bidding-body"></tbody>
+                        </table>
+                    </div>
+                    <div class="hand-section">
+                        <h3>Your Hand</h3>
+                        <div class="hand-display">
+                            <div class="suit-row"><span class="suit-symbol spade">&#9824;</span><span id="hand-spades" class="suit-cards"></span></div>
+                            <div class="suit-row"><span class="suit-symbol heart">&#9829;</span><span id="hand-hearts" class="suit-cards"></span></div>
+                            <div class="suit-row"><span class="suit-symbol diamond">&#9830;</span><span id="hand-diamonds" class="suit-cards"></span></div>
+                            <div class="suit-row"><span class="suit-symbol club">&#9827;</span><span id="hand-clubs" class="suit-cards"></span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="answer-section">
+                    <label class="answer-label">Your Bid:</label>
+                    <div class="bid-buttons" id="bid-buttons"></div>
+                </div>
+                <div id="feedback-area" class="feedback-area hidden">
+                    <div id="feedback-icon" class="feedback-icon"></div>
+                    <p id="feedback-text" class="feedback-text"></p>
+                </div>
+                <div id="hint-area" class="hint-area hidden">
+                    <p id="hint-text"></p>
+                    <p class="hint-continue">Choose another bid to continue.</p>
+                </div>
+                <div class="action-row">
+                    <button id="btn-hint" class="btn btn-hint hidden">Show Hint</button>
+                    <button id="btn-next" class="btn btn-primary hidden">Next Question</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="screen-results" class="screen">
+        <header class="app-header">
+            <h1>Bridge Beginners Quiz</h1>
+            <p class="subtitle">Results</p>
+        </header>
+        <div class="container">
+            <div class="results-card">
+                <h2>Quiz Complete!</h2>
+                <div class="results-score">
+                    <div class="score-circle" id="score-circle">
+                        <span id="score-percentage">0%</span>
+                    </div>
+                </div>
+                <p id="results-summary" class="results-summary"></p>
+                <div class="button-row">
+                    <button id="btn-retry-wrong" class="btn btn-primary hidden">Retry Incorrect Questions</button>
+                    <button id="btn-restart" class="btn btn-secondary">Back to Module Selection</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="quiz.js"></script>
+</body>
+</html>
